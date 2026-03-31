@@ -1,0 +1,751 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#F4F6FA;color:#1A1A2E;font-size:14px}
+
+:root{
+  --brand:#1B4FD8;
+  --brand-dark:#1240B8;
+  --brand-light:#EEF3FF;
+  --brand-mid:#3B6FFF;
+  --accent:#FF4500;
+  --green:#00A86B;
+  --gold:#F59E0B;
+  --border:#E4E8F0;
+  --bg:#F4F6FA;
+  --card:#FFFFFF;
+  --text:#1A1A2E;
+  --muted:#64748B;
+  --faint:#F8FAFC;
+}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--brand);padding:7px 0;text-align:center;position:relative}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar span{color:rgba(255,255,255,.85);font-size:12px}
+.topbar-promo{color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px}
+.promo-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.3px}
+.topbar-links{display:flex;gap:16px}
+.topbar-links a{color:rgba(255,255,255,.75);font-size:12px;cursor:pointer;transition:color .15s}
+.topbar-links a:hover{color:#fff}
+
+/* ── HEADER ── */
+.header{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;position:sticky;top:0;z-index:99}
+.header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:13px 0}
+
+/* LOGO */
+.logo-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
+.logo-icon{width:42px;height:42px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-icon-inner{display:flex;flex-direction:column;align-items:center;gap:1px}
+.logo-bar{width:20px;height:3px;background:#fff;border-radius:2px}
+.logo-bar:nth-child(2){width:14px}
+.logo-percent{position:absolute;bottom:5px;right:5px;background:var(--accent);color:#fff;font-size:8px;font-weight:700;padding:1px 3px;border-radius:3px;line-height:1}
+.logo-texts{}
+.logo-name{font-size:20px;font-weight:800;color:var(--brand);letter-spacing:-0.5px;line-height:1}
+.logo-tagline{font-size:10px;color:var(--muted);font-weight:400;margin-top:1px;letter-spacing:.2px}
+
+/* SEARCH */
+.search-bar-wrap{flex:1;max-width:620px}
+.search-bar-inner{display:flex;border:2px solid var(--brand);border-radius:10px;overflow:hidden;background:#fff}
+.search-cat-btn{display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--brand-light);border-right:1.5px solid var(--border);font-size:13px;font-weight:500;color:var(--brand);cursor:pointer;white-space:nowrap;min-height:44px}
+.search-cat-btn svg{width:12px;height:12px;stroke:var(--brand);fill:none;stroke-width:2.5}
+.search-input{flex:1;border:none;outline:none;padding:0 14px;font-size:14px;font-family:'Inter',sans-serif;color:var(--text);background:#fff}
+.search-submit{background:var(--brand);border:none;padding:0 20px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;font-family:'Inter',sans-serif;min-height:44px;transition:background .15s}
+.search-submit:hover{background:var(--brand-dark)}
+.search-submit svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5}
+
+/* HEADER ACTIONS */
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0}
+.hact-btn{display:flex;align-items:center;gap:7px;padding:8px 12px;border:none;background:transparent;cursor:pointer;border-radius:9px;transition:background .15s;font-family:'Inter',sans-serif;text-decoration:none}
+.hact-btn:hover{background:var(--bg)}
+.hact-btn svg{width:22px;height:22px;stroke:#444;fill:none;stroke-width:1.8;flex-shrink:0}
+.hact-text{display:flex;flex-direction:column;align-items:flex-start}
+.hact-sub{font-size:10px;color:var(--muted);line-height:1}
+.hact-main{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.cart-action{background:var(--brand);border-radius:10px;padding:9px 16px;display:flex;align-items:center;gap:9px;border:none;cursor:pointer;transition:background .15s}
+.cart-action:hover{background:var(--brand-dark)}
+.cart-action svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+.cart-action-text .c-label{font-size:10px;color:rgba(255,255,255,.8);line-height:1}
+.cart-action-text .c-count{font-size:13px;font-weight:700;color:#fff;line-height:1.3}
+.cart-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;min-width:22px;text-align:center}
+
+/* ── NAV ── */
+.nav{background:#fff;border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:0;overflow-x:auto}
+.nav-item{padding:11px 13px;font-size:13px;font-weight:500;color:#444;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s;text-decoration:none}
+.nav-item:hover,.nav-item.active{color:var(--brand);border-bottom-color:var(--brand)}
+.nav-item.hot{color:var(--accent);font-weight:600}
+.nav-item.hot:hover{border-bottom-color:var(--accent)}
+.nav-item.b2b{color:var(--green);font-weight:600;margin-left:auto}
+.nav-item.b2b:hover{border-bottom-color:var(--green)}
+
+/* ── TRUST BAR ── */
+.trust{background:#fff;border-bottom:1px solid var(--border)}
+.trust-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;align-items:center;gap:10px;padding:11px 16px;border-right:1px solid var(--border)}
+.trust-item:first-child{padding-left:0}
+.trust-item:last-child{border-right:none}
+.ti-icon{width:34px;height:34px;background:var(--brand-light);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ti-icon svg{width:18px;height:18px;stroke:var(--brand);fill:none;stroke-width:1.8}
+.ti-text .t1{font-size:12px;font-weight:600;color:var(--text)}
+.ti-text .t2{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ── PAGE ── */
+.page{max-width:1280px;margin:0 auto;padding:18px 24px}
+
+/* ── HERO ── */
+.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-bottom:16px}
+.hero-main{background:var(--brand);border-radius:14px;padding:36px 40px;position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:center}
+.hero-main::before{content:'';position:absolute;right:-40px;top:-40px;width:320px;height:320px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero-main::after{content:'';position:absolute;right:60px;bottom:-60px;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:14px;width:fit-content;letter-spacing:.4px}
+.hero-title{font-size:30px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:10px;letter-spacing:-0.5px}
+.hero-title em{color:#FFD166;font-style:normal}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:22px;max-width:440px}
+.hero-btns{display:flex;gap:10px}
+.hbtn-w{background:#fff;color:var(--brand);border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.hbtn-w:hover{background:#F0F4FF}
+.hbtn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:10px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.hbtn-o:hover{background:rgba(255,255,255,.1)}
+.hero-installment{position:absolute;right:36px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:18px 20px;text-align:center;backdrop-filter:blur(4px)}
+.hi-label{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.hi-value{font-size:32px;font-weight:800;color:#FFD166;line-height:1}
+.hi-unit{font-size:13px;color:rgba(255,255,255,.8);margin-top:2px}
+.hi-sep{font-size:11px;color:rgba(255,255,255,.5);margin:8px 0;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+.hi-badges{display:flex;gap:6px;flex-direction:column}
+.hi-badge{background:rgba(255,255,255,.15);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:5px;text-align:center}
+
+.hero-side{display:flex;flex-direction:column;gap:10px}
+.hero-side-card{flex:1;border-radius:12px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:opacity .15s}
+.hero-side-card:hover{opacity:.9}
+.hsc1{background:#FFF3E0}
+.hsc2{background:#E8F5E9}
+.hsc-text .hs1{font-size:13px;font-weight:700;color:#1A1A2E;margin-bottom:3px}
+.hsc-text .hs2{font-size:11px;color:#64748B}
+.hsc-icon{font-size:34px;opacity:.8}
+
+/* ── CAT STRIP ── */
+.cat-strip{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-bottom:16px}
+.cat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .15s}
+.cat-card:hover,.cat-card.sel{border-color:var(--brand);background:var(--brand-light)}
+.cat-icon{font-size:22px;margin-bottom:5px;display:block}
+.cat-label{font-size:11px;color:#444;font-weight:500;line-height:1.2}
+.cat-card.sel .cat-label{color:var(--brand)}
+
+/* ── SECTION ── */
+.section-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.sec-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--text)}
+.sec-title-bar{width:4px;height:22px;background:var(--brand);border-radius:2px}
+.sec-actions{display:flex;align-items:center;gap:10px}
+.see-all{font-size:13px;font-weight:500;color:var(--brand);cursor:pointer;display:flex;align-items:center;gap:3px}
+.see-all svg{width:14px;height:14px;stroke:var(--brand);fill:none;stroke-width:2.5}
+.flash-timer{display:flex;align-items:center;gap:6px}
+.flash-lbl{font-size:11px;color:var(--muted)}
+.cd{background:#1A1A2E;color:#fff;font-size:14px;font-weight:700;padding:4px 8px;border-radius:5px;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.cd-sep{color:var(--muted);font-weight:700}
+
+/* ── PRODUCT CARD ── */
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.pcard:hover{border-color:#A5B4FC;box-shadow:0 6px 20px rgba(27,79,216,.1);transform:translateY(-2px)}
+.pcard-img{aspect-ratio:1;background:var(--faint);display:flex;align-items:center;justify-content:center;position:relative}
+.pcard-emoji{font-size:56px}
+.pcard-top-badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px}
+.badge{font-size:10px;font-weight:700;padding:3px 7px;border-radius:5px;letter-spacing:.3px}
+.b-sale{background:var(--accent);color:#fff}
+.b-new{background:var(--green);color:#fff}
+.b-best{background:#7C3AED;color:#fff}
+.b-fast{background:var(--brand);color:#fff}
+.fav{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.fav:hover{border-color:var(--accent)}
+.fav svg{width:14px;height:14px;stroke:#bbb;fill:none;stroke-width:2}
+
+.pcard-body{padding:10px 12px 12px}
+.pcard-brand{font-size:10px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.pcard-name{font-size:12.5px;color:var(--text);line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard-rating{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.stars{color:#FBBF24;font-size:11px;letter-spacing:-1px}
+.rcount{font-size:11px;color:var(--muted)}
+.pcard-price{margin-bottom:6px}
+.price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.p-now{font-size:17px;font-weight:800;color:var(--brand)}
+.p-orig{font-size:12px;color:#aaa;text-decoration:line-through}
+.p-disc{font-size:10px;font-weight:700;color:var(--green);background:#E6F9F2;padding:2px 5px;border-radius:4px}
+
+/* KEY FEATURE: Installment row */
+.installment-row{background:var(--brand-light);border-radius:6px;padding:5px 8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.inst-label{font-size:10px;color:var(--brand);font-weight:500}
+.inst-value{font-size:12px;font-weight:700;color:var(--brand)}
+.inst-months{font-size:10px;color:var(--muted);background:#fff;padding:2px 6px;border-radius:4px;font-weight:600}
+
+.pcard-ship{font-size:11px;color:var(--green);display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.pcard-ship svg{width:12px;height:12px;stroke:var(--green);fill:none;stroke-width:2}
+.add-cart-btn{width:100%;padding:8px;background:var(--brand-light);border:1.5px solid var(--brand);border-radius:7px;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:5px}
+.add-cart-btn svg{width:13px;height:13px;stroke:var(--brand);fill:none;stroke-width:2.5;transition:stroke .18s}
+.add-cart-btn:hover{background:var(--brand);color:#fff}
+.add-cart-btn:hover svg{stroke:#fff}
+
+/* ── BANNERS ── */
+.banners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.banner-card{border-radius:12px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);transition:opacity .15s}
+.banner-card:hover{opacity:.9}
+.bn1{background:#EEF3FF}
+.bn2{background:#E6F9F2}
+.bn3{background:#FFF8E6}
+.banner-text .bt1{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.banner-text .bt2{font-size:11px;color:var(--muted)}
+.banner-icon{font-size:32px;opacity:.75}
+
+/* ── FOOTER ── */
+.footer{background:#1A1A2E;margin-top:24px}
+.footer-top{max-width:1280px;margin:0 auto;padding:36px 24px 28px;display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:36px}
+.ft-brand .fb-logo{font-size:22px;font-weight:800;color:var(--brand-mid);letter-spacing:-0.5px;margin-bottom:6px}
+.ft-brand .fb-tag{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:12px;line-height:1.5}
+.ft-installment-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;margin-top:4px}
+.fib-title{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:6px;font-weight:500}
+.fib-badges{display:flex;gap:6px;flex-wrap:wrap}
+.fib-badge{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:11px;padding:3px 9px;border-radius:5px;font-weight:500}
+.ft-col h4{font-size:11px;font-weight:700;color:#fff;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.ft-col a{display:block;font-size:13px;color:rgba(255,255,255,.55);margin-bottom:8px;cursor:pointer;transition:color .15s}
+.ft-col a:hover{color:rgba(255,255,255,.9)}
+.ft-contact{}
+.contact-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,.55)}
+.contact-item svg{width:16px;height:16px;stroke:var(--brand-mid);fill:none;stroke-width:1.8;flex-shrink:0;margin-top:1px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:14px 24px}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.fb-copy{font-size:12px;color:rgba(255,255,255,.4)}
+.fb-pays{display:flex;gap:6px}
+.pay-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:4px 9px;font-size:11px;color:rgba(255,255,255,.6);font-weight:500}
+</style>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-promo">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Yeni Üye Kampanyası: İlk Alışverişte %15 İndirim
+      <span class="promo-badge">TAKSİT15</span>
+    </div>
+    <div class="topbar-links">
+      <a>Tedarikçi Ol</a>
+      <a>Kurumsal</a>
+      <a>Yardım</a>
+      <a>İletişim</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <div class="logo-icon-inner">
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+          <div class="logo-bar"></div>
+        </div>
+        <div class="logo-percent">%</div>
+      </div>
+      <div class="logo-texts">
+        <div class="logo-name">taksitlial</div>
+        <div class="logo-tagline">Her şey, uygun taksitle</div>
+      </div>
+    </div>
+
+    <div class="search-bar-wrap">
+      <div class="search-bar-inner">
+        <div class="search-cat-btn">
+          Tüm Kategoriler
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <input class="search-input" placeholder="Ürün, marka veya kategori ara...">
+        <button class="search-submit">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m21 21-3.5-3.5"/></svg>
+          Ara
+        </button>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a class="hact-btn">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div class="hact-text">
+          <span class="hact-sub">Merhaba</span>
+          <span class="hact-main">Hesabım</span>
+        </div>
+      </a>
+      <a class="hact-btn">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <div class="hact-text">
+          <span class="hact-sub">Listelerim</span>
+          <span class="hact-main">Favoriler</span>
+        </div>
+      </a>
+      <button class="cart-action">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-action-text">
+          <div class="c-label">Sepetim</div>
+          <div class="c-count">3 Ürün</div>
+        </div>
+        <span class="cart-badge">3</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-inner">
+    <a class="nav-item active">Ana Sayfa</a>
+    <a class="nav-item">Elektronik</a>
+    <a class="nav-item">Ev & Yaşam</a>
+    <a class="nav-item">Moda</a>
+    <a class="nav-item">Spor</a>
+    <a class="nav-item">Kozmetik</a>
+    <a class="nav-item">Beyaz Eşya</a>
+    <a class="nav-item">Otomotiv</a>
+    <a class="nav-item hot">⚡ Flash İndirim</a>
+    <a class="nav-item b2b">B2B Toplu Alım →</a>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div class="ti-text"><div class="t1">36 Aya Kadar Taksit</div><div class="t2">Tüm bankalarda geçerli</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <div class="ti-text"><div class="t1">Ücretsiz Kargo</div><div class="t2">250 TL üzeri siparişlerde</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="ti-text"><div class="t1">14 Gün İade Hakkı</div><div class="t2">Koşulsuz iade garantisi</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="ti-text"><div class="t1">Güvenli Alışveriş</div><div class="t2">SSL 256-bit şifreleme</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-grid">
+    <div class="hero-main">
+      <div class="hero-tag">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFD166"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        TAKSİT KAMPANYASI — YENİ STOKLAR GELDİ
+      </div>
+      <div class="hero-title">Aradığın her şey,<br><em>uygun taksitle elinde</em></div>
+      <div class="hero-sub">Türkiye'nin en avantajlı taksit platformunda 50.000+ ürün. Anında onay, limitsiz alışveriş.</div>
+      <div class="hero-btns">
+        <button class="hbtn-w">Hemen Alışveriş Yap</button>
+        <button class="hbtn-o">Taksit Hesapla</button>
+      </div>
+
+      <div class="hero-installment">
+        <div class="hi-label">Aylık taksit</div>
+        <div class="hi-value">₺299</div>
+        <div class="hi-unit">12 ay / 0 faiz</div>
+        <div class="hi-sep">Ödeme seçenekleri</div>
+        <div class="hi-badges">
+          <div class="hi-badge">Kredi Kartı</div>
+          <div class="hi-badge">Havale / EFT</div>
+          <div class="hi-badge">Kapıda Ödeme</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-side-card hsc1">
+        <div class="hsc-text">
+          <div class="hs1">Elektronik Fırsatlar</div>
+          <div class="hs2">36 aya kadar taksit</div>
+        </div>
+        <span class="hsc-icon">📱</span>
+      </div>
+      <div class="hero-side-card hsc2">
+        <div class="hsc-text">
+          <div class="hs1">Beyaz Eşya</div>
+          <div class="hs2">Sıfır faizli taksit</div>
+        </div>
+        <span class="hsc-icon">🏠</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT STRIP -->
+  <div class="cat-strip">
+    <div class="cat-card sel"><span class="cat-icon">📱</span><div class="cat-label">Elektronik</div></div>
+    <div class="cat-card"><span class="cat-icon">🏠</span><div class="cat-label">Ev & Yaşam</div></div>
+    <div class="cat-card"><span class="cat-icon">👗</span><div class="cat-label">Moda</div></div>
+    <div class="cat-card"><span class="cat-icon">🏋️</span><div class="cat-label">Spor</div></div>
+    <div class="cat-card"><span class="cat-icon">💄</span><div class="cat-label">Kozmetik</div></div>
+    <div class="cat-card"><span class="cat-icon">🚿</span><div class="cat-label">Beyaz Eşya</div></div>
+    <div class="cat-card"><span class="cat-icon">🚗</span><div class="cat-label">Otomotiv</div></div>
+    <div class="cat-card"><span class="cat-icon">📦</span><div class="cat-label">Import Ürün</div></div>
+    <div class="cat-card"><span class="cat-icon">🎮</span><div class="cat-label">Oyun</div></div>
+  </div>
+
+  <!-- 3 BANNER -->
+  <div class="banners-grid">
+    <div class="banner-card bn1">
+      <div class="banner-text"><div class="bt1">36 Aya Kadar Taksit</div><div class="bt2">Anında başvur, hemen kullan</div></div>
+      <span class="banner-icon">💳</span>
+    </div>
+    <div class="banner-card bn2">
+      <div class="banner-text"><div class="bt1">Konteyner Import Ürünleri</div><div class="dt2" style="font-size:11px;color:#64748B">Doğrudan ithalatçıdan satın al</div></div>
+      <span class="banner-icon">🚢</span>
+    </div>
+    <div class="banner-card bn3">
+      <div class="banner-text"><div class="bt1">B2B Toplu Alım Fırsatı</div><div class="bt2" style="font-size:11px;color:#64748B">İşletmeniz için özel fiyatlar</div></div>
+      <span class="banner-icon">🏭</span>
+    </div>
+  </div>
+
+  <!-- FLASH SALE -->
+  <div class="section-box">
+    <div class="sec-top">
+      <div class="sec-title">
+        <div class="sec-title-bar" style="background:var(--accent)"></div>
+        ⚡ Flash İndirim
+      </div>
+      <div class="sec-actions">
+        <div class="flash-timer">
+          <span class="flash-lbl">Bitiş:</span>
+          <div class="cd" id="fh">07</div>
+          <span class="cd-sep">:</span>
+          <div class="cd" id="fm">29</div>
+          <span class="cd-sep">:</span>
+          <div class="cd" id="fs">44</div>
+        </div>
+        <div class="see-all">Tümünü Gör <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+
+    <div class="products">
+
+      <div class="pcard">
+        <div class="pcard-img" style="background:#EEF3FF">
+          <span class="pcard-emoji">🎧</span>
+          <div class="pcard-top-badges"><span class="badge b-sale">-%40</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">SoundTech</div>
+          <div class="pcard-name">Pro Wireless Kulaklık ANC X7 Gürültü Engelleme</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(2.847)</span></div>
+          <div class="pcard-price">
+            <div class="price-row"><span class="p-now">₺1.290</span><span class="p-orig">₺2.150</span><span class="p-disc">-%40</span></div>
+          </div>
+          <div class="installment-row">
+            <span class="inst-label">Taksitle</span>
+            <span class="inst-value">₺107,50/ay</span>
+            <span class="inst-months">12 ay</span>
+          </div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Bugün kargo — Yarın teslim</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img" style="background:#F0FDF4">
+          <span class="pcard-emoji">🏮</span>
+          <div class="pcard-top-badges"><span class="badge b-new">YENİ</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">HomeDecor</div>
+          <div class="pcard-name">Bambu Masa Lambası Seti Dekoratif 3'lü Paket</div>
+          <div class="pcard-rating"><span class="stars">★★★★☆</span><span class="rcount">(648)</span></div>
+          <div class="pcard-price">
+            <div class="price-row"><span class="p-now">₺485</span><span class="p-orig">₺720</span><span class="p-disc">-%33</span></div>
+          </div>
+          <div class="installment-row">
+            <span class="inst-label">Taksitle</span>
+            <span class="inst-value">₺40,42/ay</span>
+            <span class="inst-months">12 ay</span>
+          </div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Ücretsiz kargo</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img" style="background:#FFFBEB">
+          <span class="pcard-emoji">⚡</span>
+          <div class="pcard-top-badges"><span class="badge b-sale">-%41</span><span class="badge b-fast">Hızlı</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">ElektroParts</div>
+          <div class="pcard-name">GaN 65W Şarj Cihazı USB-C & USB-A Çıkışlı</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(5.123)</span></div>
+          <div class="pcard-price">
+            <div class="price-row"><span class="p-now">₺349</span><span class="p-orig">₺595</span><span class="p-disc">-%41</span></div>
+          </div>
+          <div class="installment-row">
+            <span class="inst-label">Taksitle</span>
+            <span class="inst-value">₺29,08/ay</span>
+            <span class="inst-months">12 ay</span>
+          </div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Bugün kargo</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img" style="background:#F5F3FF">
+          <span class="pcard-emoji">🌿</span>
+          <div class="pcard-top-badges"><span class="badge b-best">ÇOK SATAN</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">NaturalSpice</div>
+          <div class="pcard-name">Hint Baharatı Premium Set 12 Çeşit Hediye Kutu</div>
+          <div class="pcard-rating"><span class="stars">★★★★☆</span><span class="rcount">(1.290)</span></div>
+          <div class="pcard-price">
+            <div class="price-row"><span class="p-now">₺215</span><span class="p-orig">₺310</span><span class="p-disc">-%31</span></div>
+          </div>
+          <div class="installment-row">
+            <span class="inst-label">Taksitle</span>
+            <span class="inst-value">₺17,92/ay</span>
+            <span class="inst-months">12 ay</span>
+          </div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Yarın teslim</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img" style="background:#EEF3FF">
+          <span class="pcard-emoji">🖥</span>
+          <div class="pcard-top-badges"><span class="badge b-sale">-%34</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">TechBulk</div>
+          <div class="pcard-name">Monitör Stand Ergonomik Alüminyum 27" Uyumlu</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(874)</span></div>
+          <div class="pcard-price">
+            <div class="price-row"><span class="p-now">₺890</span><span class="p-orig">₺1.340</span><span class="p-disc">-%34</span></div>
+          </div>
+          <div class="installment-row">
+            <span class="inst-label">Taksitle</span>
+            <span class="inst-value">₺74,17/ay</span>
+            <span class="inst-months">12 ay</span>
+          </div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Ücretsiz kargo</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECOMMENDED -->
+  <div class="section-box">
+    <div class="sec-top">
+      <div class="sec-title"><div class="sec-title-bar"></div>Sana Özel Ürünler</div>
+      <div class="see-all">Tümünü Gör <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="products">
+      <div class="pcard">
+        <div class="pcard-img" style="background:#F0F9FF"><span class="pcard-emoji">📡</span>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">NetMaster</div>
+          <div class="pcard-name">WiFi 6E Router Mesh Sistem 3'lü Set</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(3.401)</span></div>
+          <div class="pcard-price"><div class="price-row"><span class="p-now">₺3.490</span><span class="p-orig">₺4.800</span><span class="p-disc">-%27</span></div></div>
+          <div class="installment-row"><span class="inst-label">Taksitle</span><span class="inst-value">₺290,83/ay</span><span class="inst-months">12 ay</span></div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Yarın teslim</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img" style="background:#FFF5F0"><span class="pcard-emoji">🪑</span>
+          <div class="pcard-top-badges"><span class="badge b-new">YENİ</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">ErgoMax</div>
+          <div class="pcard-name">Ergonomik Ofis Koltuğu Bel Destekli Mesh</div>
+          <div class="pcard-rating"><span class="stars">★★★★☆</span><span class="rcount">(912)</span></div>
+          <div class="pcard-price"><div class="price-row"><span class="p-now">₺4.290</span><span class="p-orig">₺6.500</span><span class="p-disc">-%34</span></div></div>
+          <div class="installment-row"><span class="inst-label">Taksitle</span><span class="inst-value">₺357,50/ay</span><span class="inst-months">12 ay</span></div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>2 günde teslim</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img" style="background:#F0FDF4"><span class="pcard-emoji">🍵</span>
+          <div class="pcard-top-badges"><span class="badge b-best">ÇOK SATAN</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">TeaWorld</div>
+          <div class="pcard-name">Japon Matcha Premium Grade 100g Tin Kutu</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(4.208)</span></div>
+          <div class="pcard-price"><div class="price-row"><span class="p-now">₺390</span><span class="p-orig">₺550</span><span class="p-disc">-%29</span></div></div>
+          <div class="installment-row"><span class="inst-label">Taksitle</span><span class="inst-value">₺32,50/ay</span><span class="inst-months">12 ay</span></div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Bugün kargo</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img" style="background:#FEFCE8"><span class="pcard-emoji">💡</span>
+          <div class="pcard-top-badges"><span class="badge b-sale">-%45</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">LumiTech</div>
+          <div class="pcard-name">Akıllı LED Ampul RGB 9W E27 Tuya Uygulama</div>
+          <div class="pcard-rating"><span class="stars">★★★★☆</span><span class="rcount">(2.105)</span></div>
+          <div class="pcard-price"><div class="price-row"><span class="p-now">₺89</span><span class="p-orig">₺160</span><span class="p-disc">-%44</span></div></div>
+          <div class="installment-row"><span class="inst-label">Taksitle</span><span class="inst-value">₺7,42/ay</span><span class="inst-months">12 ay</span></div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Ücretsiz kargo</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-img" style="background:#FDF4FF"><span class="pcard-emoji">🧴</span>
+          <div class="pcard-top-badges"><span class="badge b-new">YENİ</span></div>
+          <div class="fav"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+        </div>
+        <div class="pcard-body">
+          <div class="pcard-brand">K-Beauty TR</div>
+          <div class="pcard-name">Kore Güzellik Rutin Seti 7 Adım Nemlendirici</div>
+          <div class="pcard-rating"><span class="stars">★★★★★</span><span class="rcount">(1.890)</span></div>
+          <div class="pcard-price"><div class="price-row"><span class="p-now">₺680</span><span class="p-orig">₺950</span><span class="p-disc">-%28</span></div></div>
+          <div class="installment-row"><span class="inst-label">Taksitle</span><span class="inst-value">₺56,67/ay</span><span class="inst-months">12 ay</span></div>
+          <div class="pcard-ship"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Yarın teslim</div>
+          <button class="add-cart-btn"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>Sepete Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <div class="fb-logo">taksitlial</div>
+      <div class="fb-tag">"Aradığın Her Şey, Uygun Fiyatla Elinin Altında"<br>2018'den bu yana güvenilir alışveriş platformu.</div>
+      <div class="ft-installment-box">
+        <div class="fib-title">TAKSİT İMKÂNLARI</div>
+        <div class="fib-badges">
+          <span class="fib-badge">3 ay</span>
+          <span class="fib-badge">6 ay</span>
+          <span class="fib-badge">9 ay</span>
+          <span class="fib-badge">12 ay</span>
+          <span class="fib-badge">18 ay</span>
+          <span class="fib-badge">24 ay</span>
+          <span class="fib-badge">36 ay</span>
+        </div>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Kurumsal</h4>
+      <a>Hakkımızda</a>
+      <a>Kariyer</a>
+      <a>Basın</a>
+      <a>Yatırımcı İlişkileri</a>
+      <a>Sürdürülebilirlik</a>
+    </div>
+    <div class="ft-col">
+      <h4>Yardım</h4>
+      <a>Sıkça Sorulan Sorular</a>
+      <a>Sipariş Takibi</a>
+      <a>İade & Değişim</a>
+      <a>Kargo Politikası</a>
+      <a>Taksit Seçenekleri</a>
+      <a>7/24 Canlı Destek</a>
+    </div>
+    <div class="ft-col ft-contact">
+      <h4>İletişim</h4>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.07a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.09-1.34a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        0850 XXX XX XX
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        destek@taksitlial.com
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Pzt – Pzt: 08:00 – 22:00
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <div class="fb-copy">© 2026 taksitlial.com — Tüm hakları saklıdır. KVKK | Gizlilik Politikası | Kullanım Koşulları | Çerez Politikası</div>
+      <div class="fb-pays">
+        <span class="pay-tag">VISA</span>
+        <span class="pay-tag">Mastercard</span>
+        <span class="pay-tag">Troy</span>
+        <span class="pay-tag">iyzico</span>
+        <span class="pay-tag">BKM</span>
+        <span class="pay-tag">Havale/EFT</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let s=7*3600+29*60+44;
+setInterval(()=>{
+  s--;if(s<0)s=86400;
+  const p=n=>String(n).padStart(2,'0');
+  document.getElementById('fh').textContent=p(Math.floor(s/3600));
+  document.getElementById('fm').textContent=p(Math.floor((s%3600)/60));
+  document.getElementById('fs').textContent=p(s%60);
+},1000);
+
+document.querySelectorAll('.add-cart-btn').forEach(b=>{
+  b.addEventListener('click',function(e){
+    e.stopPropagation();
+    const orig=this.innerHTML;
+    this.innerHTML='✓ Sepete Eklendi';
+    this.style.cssText='background:var(--green);color:#fff;border-color:var(--green);width:100%;padding:8px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center';
+    setTimeout(()=>{this.innerHTML=orig;this.style.cssText='';},1600);
+  });
+});
+
+document.querySelectorAll('.fav').forEach(f=>{
+  f.addEventListener('click',function(e){
+    e.stopPropagation();
+    const svg=this.querySelector('svg');
+    const on=svg.getAttribute('fill')!=='none';
+    svg.setAttribute('fill',on?'none':'#FF4500');
+    svg.setAttribute('stroke',on?'#bbb':'#FF4500');
+  });
+});
+
+document.querySelectorAll('.nav-item:not(.b2b)').forEach(el=>{
+  el.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.cat-card').forEach(el=>{
+  el.addEventListener('click',function(){
+    document.querySelectorAll('.cat-card').forEach(n=>n.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+</script>
